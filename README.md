@@ -80,8 +80,8 @@ The custom PCB has been manufactured, assembled and successfully brought up, mar
 
 ### Assembled PCB
 
-![Assembled PCB](images/assembled_pcb.jpg)
-
+![Assembled PCB](images/top.jpeg)
+![Assembled PCB](images/bottom.jpeg)
 ### Electronic Schematic
 
 [View the complete electronic schematic (PDF)](images/schematic.pdf)
