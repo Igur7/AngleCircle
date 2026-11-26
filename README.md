@@ -11,7 +11,7 @@ The project was developed as part of **AGH Drone Engineering**.
 
 ## Application and Use Case
 
-AngleCircle was developed as a dedicated embedded hardware platform for an acoustic source localization system intended for integration with an unmanned aerial vehicle (UAV) for the **Droniada 2026 competition**.
+AngleCircle was developed as a dedicated embedded hardware platform for an acoustic source localization system intended for integration with an unmanned aerial vehicle (UAV) for the **IMAV 2026** and **Droniada 2027**.
 
 The system is designed to estimate the direction of incoming acoustic signals, providing directional information that can support autonomous drone navigation towards sound sources during competition missions.
 
