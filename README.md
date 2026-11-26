@@ -1,44 +1,77 @@
-# AngleCircle — czterowarstwowa płytka PCB do lokalizacji dźwięku
 
-**AngleCircle** to projekt **okrągłej, czterowarstwowej płytki PCB**, opracowywanej w **KiCadzie** do systemu lokalizacji kierunku źródła dźwięku. System wykorzystuje **ESP32-S3** i **cztery cyfrowe mikrofony MEMS I²S**, rozmieszczone wokół płytki.
+# AngleCircle — Custom Four-Layer PCB for Acoustic Source Localization
 
-Celem projektu jest integracja elektroniki, zasilania i czujników w jednym module oraz ograniczenie problemów z połączeniami przewodowymi, które występowały na etapie prototypowania.
+**AngleCircle** is a custom circular four-layer printed circuit board (PCB) designed in KiCad for an acoustic Direction of Arrival (DOA) estimation system.
 
-## Założenia projektowe
+The board integrates an ESP32-S3 microcontroller and four digital I²S MEMS microphones distributed around its perimeter.
 
-- Okrągła geometria płytki dostosowana do układu czterech mikrofonów.
-- **Cztery warstwy miedzi** umożliwiające rozdzielenie sygnałów, zasilania oraz pól masy.
-- Projektowanie ciągłych ścieżek prądu powrotnego i odpowiedniego połączenia obszarów GND za pomocą przelotek.
-- Prowadzenie linii **I²S** (BCLK, WS/LRCLK i DATA) z uwzględnieniem integralności sygnałów i geometrii połączeń.
-- Integracja z mikrokontrolerem **ESP32-S3** oraz elementami elektroniki pomocniczej.
-- Przygotowanie schematu i layoutu PCB w **KiCadzie**.
+The primary objective of this project was to integrate the processing unit, power supply circuitry and microphone array into a single hardware module, while eliminating wiring and connection issues encountered during the initial prototyping stage.
 
-## Architektura mikrofonów
+The project was developed as part of **AGH Drone Engineering**.
 
-Cztery mikrofony tworzą dwie pary pomiarowe, używane do estymacji opóźnienia nadejścia dźwięku (**TDOA**):
+## Design Objectives and Considerations
+
+- Circular PCB geometry adapted to the four-microphone array arrangement.
+- Four-layer PCB stack-up enabling separation of signal routing, power distribution and ground planes.
+- Continuous return current paths and proper interconnection of ground regions using stitching vias.
+- Routing of I²S signals (BCLK, WS/LRCLK and DATA) with consideration for signal integrity and interconnection geometry.
+- Integration of the ESP32-S3 microcontroller, digital MEMS microphones and supporting electronic components.
+- Schematic capture and multilayer PCB layout design using KiCad.
+
+## Microphone Array Architecture
+
+The four microphones form two measurement pairs used for Time Difference of Arrival (TDOA) estimation.
 
 ```text
-         GÓRA
+                  TOP
 
-  MIC 1          MIC 2
- (lewy górny)  (prawy górny)
-       \        /
-        \      /
-         \    /
-          \  /
-           \/
-           /\
-          /  \
-         /    \
-        /      \
-       /        \
-  MIC 3          MIC 4
- (lewy dolny) (prawy dolny)
+    MIC 1                   MIC 2
+  (Top Left)              (Top Right)
+          \                 /
+           \               /
+            \             /
+             \           /
+              \         /
+               \       /
+                \     /
+                 \   /
+                  X
+                 / \
+                /   \
+               /     \
+              /       \
+             /         \
+            /           \
+           /             \
 
-         DÓŁ
+    MIC 3                   MIC 4
+ (Bottom Left)          (Bottom Right)
 
- I²S1: MIC 1 + MIC 4
- I²S0: MIC 2 + MIC 3
+                 BOTTOM
+
+    I2S1: MIC 1 + MIC 4
+    I2S0: MIC 2 + MIC 3
 ```
 
-Przyjęta w firmware koncepcja pomiaru łączy mikrofony w **dwie przekątne**. Każda przekątna jest obsługiwana przez oddzielny kontroler I²S, aby zapewnić synchronizację wewnątrz pary pomiarowej.
+The firmware architecture divides the microphone array into two diagonal measurement pairs. Each pair is handled by a dedicated I²S controller to ensure synchronization within the pair.
+
+## Technologies and Tools
+
+- ESP32-S3
+- SPH0645LM4H digital MEMS microphones
+- I²S digital audio interface
+- KiCad
+- Four-layer PCB design
+- Signal integrity considerations
+- SMD soldering and assembly
+- Hardware bring-up and debugging
+
+## Project Status
+
+- [x] Schematic design
+- [x] Four-layer PCB layout
+- [x] PCB manufacturing
+- [x] Component assembly and SMD soldering
+- [x] Hardware bring-up
+
+The custom PCB has been manufactured, assembled and successfully brought up, marking the transition from a wired prototype to a dedicated embedded hardware platform.
