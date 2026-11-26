@@ -75,3 +75,14 @@ The firmware architecture divides the microphone array into two diagonal measure
 - [x] Hardware bring-up
 
 The custom PCB has been manufactured, assembled and successfully brought up, marking the transition from a wired prototype to a dedicated embedded hardware platform.
+
+## Hardware Overview
+
+### Assembled PCB
+
+![Assembled PCB](images/assembled_pcb.jpg)
+
+### Electronic Schematic
+
+[View the complete electronic schematic (PDF)](images/schematic.pdf)
+
